@@ -1,0 +1,27 @@
+# Dependencies & caches
+node_modules/
+.expo/
+dist/
+dist-web/
+dist-android/
+web-build/
+program/target/
+target/
+
+# Secrets & build artifacts
+.env
+.env.local
+.env.production
+.env.development
+*.env.local
+*.apk
+*.jks
+*.keystore
+*.p8
+*.p12
+
+# OS & logs
+.DS_Store
+npm-debug.*
+yarn-error.*
+*.tsbuildinfo
