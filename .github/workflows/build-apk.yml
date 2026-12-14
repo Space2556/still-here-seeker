@@ -33,6 +33,7 @@ jobs:
         run: |
           rm -f package-lock.json
           npm install --include=dev --no-audit --no-fund
+          sed -i '/foojay-resolver-convention/d' node_modules/@react-native/gradle-plugin/settings.gradle.kts
           npx expo prebuild --platform android --clean
           printf "\norg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8\n" >> android/gradle.properties
       - name: Assemble standalone signed Release APK
