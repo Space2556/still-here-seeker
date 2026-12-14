@@ -16,7 +16,9 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#06090F"
       },
-      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "package": "com.space2556.stillhere"
     },
     "web": {
@@ -57,8 +59,14 @@
       "typedRoutes": false
     },
     "extra": {
-      "router": {},
-      "eas": {}
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "6b67aad9-2c72-41f8-be07-18d02530e1bf"
+      }
     }
   }
 }

@@ -1,0 +1,45 @@
+name: Build Android Release APK
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "app/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-24.04
+    env:
+      EXPO_PUBLIC_API_BASE_URL: "https://still-here-api.vercel.app"
+      EXPO_PUBLIC_VAULT_PROGRAM_ID: "HsbzAUrbZuhrsYtrmRYttZG8nRCkgLs5asc3xsmzFogz"
+      CI: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Install dependencies & prebuild Android
+        working-directory: app
+        run: |
+          npm ci --include=dev || npm install --include=dev
+          npx expo prebuild --platform android --clean
+          echo "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> android/gradle.properties
+      - name: Assemble standalone signed Release APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          ls -lh app/build/outputs/apk/release/
+      - name: Upload Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: still-here-release-apk
+          path: app/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
