@@ -34,7 +34,7 @@ jobs:
           rm -f package-lock.json
           npm install --include=dev --no-audit --no-fund
           npx expo prebuild --platform android --clean
-          echo "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> android/gradle.properties
+          printf "\norg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8\n" >> android/gradle.properties
       - name: Assemble standalone signed Release APK
         working-directory: app/android
         run: |
