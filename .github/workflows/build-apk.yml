@@ -31,7 +31,8 @@ jobs:
       - name: Install dependencies & prebuild Android
         working-directory: app
         run: |
-          npm ci --include=dev
+          rm -f package-lock.json
+          npm install --include=dev --no-audit --no-fund
           npx expo prebuild --platform android --clean
           echo "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> android/gradle.properties
       - name: Assemble standalone signed Release APK
