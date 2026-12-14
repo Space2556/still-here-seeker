@@ -24,11 +24,14 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-      - uses: android-actions/setup-android@v3
+      - name: Accept preinstalled Android SDK licenses
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager --licenses > /dev/null 2>&1 || true
       - name: Install dependencies & prebuild Android
         working-directory: app
         run: |
-          npm ci --include=dev || npm install --include=dev
+          npm ci --include=dev
           npx expo prebuild --platform android --clean
           echo "org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" >> android/gradle.properties
       - name: Assemble standalone signed Release APK
