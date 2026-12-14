@@ -123,10 +123,10 @@ fn assert_vault_initialized(vault: &AccountInfo, program_id: &Pubkey) -> Program
     Ok(())
 }
 
-fn assert_owner_vault<'a>(
+fn assert_owner_vault(
     program_id: &Pubkey,
-    vault: &'a AccountInfo<'a>,
-    owner: &'a AccountInfo<'a>,
+    vault: &AccountInfo,
+    owner: &AccountInfo,
 ) -> ProgramResult {
     if !owner.is_signer {
         return Err(ProgramError::MissingRequiredSignature);
@@ -489,7 +489,7 @@ fn close_vault(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
         let mut dst = vault.try_borrow_mut_data()?;
         dst.fill(0);
     }
-    vault.realloc(0, false)?;
+    vault.resize(0)?;
     vault.assign(&system_program::id());
     msg!("Vault closed");
     Ok(())
